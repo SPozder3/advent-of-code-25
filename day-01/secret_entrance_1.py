@@ -31,14 +31,15 @@ def move_dial(cur_point: int, rotation: str) -> int:
     raise ValueError(f"Invalid direction '{direction}' in rotation: '{rotation}'")
   
   try:
-    distance = int(rotation[1:]) % DIAL_SIZE
+    distance = int(rotation[1:])
   except ValueError:
     raise ValueError(f"Invalid distance in rotation: '{rotation}'")
 
+  shortcut_distance = distance % DIAL_SIZE
   if direction == 'R':
-    new_point = (cur_point + distance) % DIAL_SIZE
+    new_point = (cur_point + shortcut_distance) % DIAL_SIZE
   else:  # direction == 'L'
-    new_point = (cur_point - distance) % DIAL_SIZE
+    new_point = (cur_point - shortcut_distance) % DIAL_SIZE
   
   # print(f"Moved the dial from {cur_point} to {new_point} when given '{rotation}'") # DEBUG
   return new_point
